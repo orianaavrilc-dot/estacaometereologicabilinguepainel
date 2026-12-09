@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projeto de desenvolvimento de uma estação meteorológica de baixo custo no IFSC Câmpus Garopaba.">
+
+    <title>Estação Meteorológica | IFSC Garopaba</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho e navegação -->
+    <header class="topbar">
+        <div class="nav-wrap">
+
+            <a class="brand" href="#inicio" aria-label="Estação IFSC, início">
+                <span class="brand-mark">☀</span>
+
+                <span>
+                    Estação IFSC
+                    <small>Projeto Integrador · IFSC Garopaba</small>
+                </span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-expanded="false"
+                aria-controls="navLinks"
+            >
+                Menu
+            </button>
+
+            <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+                <a href="#dados">Dados</a>
+                <a href="#aprender">Conteúdos</a>
+                <a href="#estacao">A estação</a>
+                <a href="#atividade">Atividade</a>
+                <a href="#equipe">Equipe</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Apresentação do projeto -->
+        <div class="container" id="inicio">
+            <section class="hero">
+
+                <div>
+                    <p class="eyebrow">
+                        Projeto Integrador · IFSC Câmpus Garopaba
+                    </p>
+
+                    <h1>
+                        Estação Meteorológica
+                        <span>do IFSC Garopaba</span>
+                    </h1>
+
+                    <p class="hero-copy">
+                        O projeto propõe o desenvolvimento de uma estação
+                        meteorológica de baixo custo para monitorar temperatura,
+                        umidade relativa do ar e pressão atmosférica no campus.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button" href="#dados">
+                            Consultar dados coletados
+                        </a>
+
+                        <a class="button secondary" href="#estacao">
+                            Conhecer o funcionamento
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ilustração da paisagem -->
+                <div class="hero-art" aria-label="Ilustração de céu, sol e paisagem verde">
+
+                    <div class="art-label">
+                        IFSC Câmpus Garopaba
+                    </div>
+
+                    <div class="art-sun"></div>
+                    <div class="art-cloud"></div>
+                    <div class="art-hill"></div>
+                    <div class="art-hill two"></div>
+
+                    <div class="art-caption">
+                        <strong>
+                            Estação
+                            meteorológica
+                        </strong>
+
+                        <span>
+                            Projeto Integrador · Técnico Integrado em Informática
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+        </div>
+
+        <!-- Dados meteorológicos -->
+        <section class="content-section weather-section" id="dados">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">Monitoramento atmosférico</p>
+
+                    <h2>Dados meteorológicos</h2>
+
+                    <p>
+                        Registros obtidos durante as coletas realizadas no projeto.
+                        As medições contemplam temperatura, umidade relativa do ar
+                        e pressão atmosférica.
+                    </p>
+                </div>
+
+                <div class="data-status">
+                    <span class="status-dot"></span>
+                    Dados coletados · 829 registros em quatro dias
+                </div>
+
+                <div class="weather-grid">
+
+                    <article class="weather-card">
+                        <span class="metric">Temperatura média</span>
+                        <strong>19,9 °C</strong>
+                        <small>Média geral das medições</small>
+                    </article>
+
+                    <article class="weather-card">
+                        <span class="metric">Umidade relativa média</span>
+                        <strong>65,1%</strong>
+                        <small>Média geral das medições</small>
+                    </article>
+
+                    <article class="weather-card">
+                        <span class="metric">Pressão atmosférica média</span>
+                        <strong>1014,5 hPa</strong>
+                        <small>Média geral das medições</small>
+                    </article>
+
+                </div>
+
+                <!-- Gráfico interativo com as médias diárias -->
+                <div class="chart-card">
+
+                    <div class="chart-top">
+                        <div>
+                            <h3 id="chartTitle">Temperatura média por dia</h3>
+                            <p class="chart-description">
+                                Selecione uma variável para consultar suas médias diárias.
+                            </p>
+                        </div>
+
+                        <label>
+                            <span class="sr-only">Variável meteorológica</span>
+                            <select class="period-select" id="variableSelect">
+                                <option value="temperatura">Temperatura</option>
+                                <option value="umidade">Umidade relativa</option>
+                                <option value="pressao">Pressão atmosférica</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <svg
+                        class="chart"
+                        id="weatherChart"
+                        viewBox="0 0 700 250"
+                        role="img"
+                        aria-label="Gráfico das médias diárias das variáveis meteorológicas"
+                    >
+                        <defs>
+                            <linearGradient
+                                id="chartGradient"
+                                x1="0"
+                                x2="0"
+                                y1="0"
+                                y2="1"
+                            >
+                                <stop
+                                    offset="0%"
+                                    stop-color="#d7e9a6"
+                                    stop-opacity="0.5"
+                                />
+
+                                <stop
+                                    offset="100%"
+                                    stop-color="#d7e9a6"
+                                    stop-opacity="0"
+                                />
+                            </linearGradient>
+                        </defs>
+
+                        <line class="chart-gridline" x1="55" y1="35" x2="680" y2="35"/>
+                        <line class="chart-gridline" x1="55" y1="90" x2="680" y2="90"/>
+                        <line class="chart-gridline" x1="55" y1="145" x2="680" y2="145"/>
+                        <line class="chart-gridline" x1="55" y1="200" x2="680" y2="200"/>
+
+                        <text class="chart-label" id="axis1" x="5" y="39"></text>
+                        <text class="chart-label" id="axis2" x="5" y="94"></text>
+                        <text class="chart-label" id="axis3" x="5" y="149"></text>
+                        <text class="chart-label" id="axis4" x="5" y="204"></text>
+
+                        <path class="chart-area" id="chartArea"></path>
+                        <path class="chart-line" id="chartLine"></path>
+                        <g id="chartPoints"></g>
+
+                        <text class="chart-label" x="55" y="230">27/08</text>
+                        <text class="chart-label" x="260" y="230">28/08</text>
+                        <text class="chart-label" x="465" y="230">10/09</text>
+                        <text class="chart-label" x="650" y="230">15/09</text>
+                    </svg>
+
+                    <small class="chart-note">
+                        O gráfico apresenta a média das medições de cada dia.
+                        Não houve coleta contínua entre essas datas.
+                    </small>
+
+                </div>
+
+                <!-- Resumo das coletas -->
+                <div class="collection-card">
+
+                    <h3>Resumo das coletas</h3>
+
+                    <p>
+                        As medições foram realizadas em quatro datas diferentes.
+                        A quantidade de registros variou conforme cada coleta.
+                    </p>
+
+                    <div class="comparison-table-wrapper">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Quantidade de registros</th>
+                                    <th>Temperatura média</th>
+                                    <th>Umidade média</th>
+                                    <th>Pressão média</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>27/08/2026</td>
+                                    <td>7</td>
+                                    <td>21,3 °C</td>
+                                    <td>66,2%</td>
+                                    <td>1011,8 hPa</td>
+                                </tr>
+
+                                <tr>
+                                    <td>28/08/2026</td>
+                                    <td>40</td>
+                                    <td>19,1 °C</td>
+                                    <td>69,2%</td>
+                                    <td>1010,7 hPa</td>
+                                </tr>
+
+                                <tr>
+                                    <td>10/09/2026</td>
+                                    <td>394</td>
+                                    <td>20,8 °C</td>
+                                    <td>67,1%</td>
+                                    <td>1010,0 hPa</td>
+                                </tr>
+
+                                <tr>
+                                    <td>15/09/2026</td>
+                                    <td>388</td>
+                                    <td>19,2 °C</td>
+                                    <td>62,7%</td>
+                                    <td>1019,6 hPa</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <small>
+                        Médias calculadas a partir dos registros disponíveis em cada data.
+                        Os valores foram arredondados para uma casa decimal.
+                    </small>
+
+                </div>
+
+                <!-- Comparação com a previsão regional -->
+                <div class="comparison-card">
+
+                    <h3>Comparação com a previsão regional</h3>
+
+                    <p>
+                        As médias de temperatura do sensor dos dias 27 e 28 de agosto
+                        foram comparadas com as faixas de previsão divulgadas pela
+                        Defesa Civil de Santa Catarina. Essa comparação serve como
+                        referência regional: a previsão não representa uma medição
+                        feita exatamente no mesmo local e horário do sensor.
+                    </p>
+
+                    <div class="comparison-table-wrapper">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Média do sensor</th>
+                                    <th>Faixa prevista</th>
+                                    <th>Umidade média do sensor</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>27/08/2026</td>
+                                    <td>21,3 °C</td>
+                                    <td>18 °C a 25 °C</td>
+                                    <td>66,2%</td>
+                                </tr>
+
+                                <tr>
+                                    <td>28/08/2026</td>
+                                    <td>19,1 °C</td>
+                                    <td>21 °C a 29 °C</td>
+                                    <td>69,2%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <small>
+                        A estação do INMET utilizada como referência regional na planilha
+                        é Florianópolis (A806). As faixas oficiais são previsões para
+                        o litoral de Santa Catarina.
+                    </small>
+
+                    <div class="comparison-sources">
+                        <a
+                            href="https://www.defesacivil.sc.gov.br/2026/08/27/previsao-para-os-proximos-5-dias-27-08-3/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Previsão da Defesa Civil — 27/08/2026
+                        </a>
+
+                        <a
+                            href="https://www.defesacivil.sc.gov.br/2026/08/28/previsao-para-os-proximos-5-dias-28-08-3/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Previsão da Defesa Civil — 28/08/2026
+                        </a>
+
+                        <a
+                            href="https://portal.inmet.gov.br/servicos/bdmep-dados-hist%C3%B3ricos"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            INMET — dados históricos
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Conteúdos educativos -->
+        <section class="content-section" id="aprender">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">Conteúdo educativo</p>
+
+                    <h2>Conteúdos de meteorologia</h2>
+
+                    <p>
+                        Consulte conteúdos introdutórios sobre conceitos
+                        meteorológicos e sobre a interpretação das variáveis
+                        monitoradas pela estação.
+                    </p>
+                </div>
+
+                <div class="topic-grid">
+
+                    <article class="topic-card">
+                        <div class="topic-icon">🌦</div>
+
+                        <h3>Tempo e clima</h3>
+
+                        <p>
+                            Entenda a diferença entre as condições atmosféricas
+                            de um momento e os padrões observados ao longo dos anos.
+                        </p>
+
+                        <button class="text-button" data-topic="tempo">
+                            Consultar conteúdo →
+                        </button>
+                    </article>
+
+                    <article class="topic-card">
+                        <div class="topic-icon">🌡</div>
+
+                        <h3>Variáveis atmosféricas</h3>
+
+                        <p>
+                            Descubra o que temperatura, umidade relativa e
+                            pressão atmosférica revelam sobre a atmosfera.
+                        </p>
+
+                        <button class="text-button" data-topic="variaveis">
+                            Consultar conteúdo →
+                        </button>
+                    </article>
+
+                    <article class="topic-card">
+                        <div class="topic-icon">📈</div>
+
+                        <h3>Como interpretar os dados?</h3>
+
+                        <p>
+                            Observe gráficos, compare medições e procure
+                            relações entre as variáveis meteorológicas.
+                        </p>
+
+                        <button class="text-button" data-topic="dados">
+                            Consultar conteúdo →
+                        </button>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Funcionamento da estação -->
+        <section class="content-section" id="estacao">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">Desenvolvimento do projeto</p>
+
+                    <h2>Funcionamento da estação</h2>
+
+                    <p>
+                        O sistema reúne componentes físicos e recursos
+                        computacionais para realizar as medições, processar
+                        as informações e armazená-las para consulta e análise.
+                    </p>
+                </div>
+
+                <div class="process">
+
+                    <article class="process-step">
+                        <span class="number">1</span>
+
+                        <h3>Sensores</h3>
+
+                        <p>
+                            Realizam medições de variáveis como temperatura,
+                            umidade e pressão.
+                        </p>
+                    </article>
+
+                    <article class="process-step">
+                        <span class="number">2</span>
+
+                        <h3>Raspberry Pi</h3>
+
+                        <p>
+                            Recebe as informações dos sensores e executa
+                            o processamento.
+                        </p>
+                    </article>
+
+                    <article class="process-step">
+                        <span class="number">3</span>
+
+                        <h3>Banco de dados</h3>
+
+                        <p>
+                            Armazena as medições para consulta,
+                            organização e análise.
+                        </p>
+                    </article>
+
+                    <article class="process-step">
+                        <span class="number">4</span>
+
+                        <h3>Visualização dos dados</h3>
+
+                        <p>
+                            Apresenta os dados de forma acessível
+                            para a comunidade.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="two-columns">
+
+                    <article class="info-card">
+                        <h3>Objetivo da instalação no campus</h3>
+
+                        <p>
+                            A estação permitirá obter dados das condições
+                            atmosféricas no próprio campus, contribuindo
+                            para o estudo do microclima local e para
+                            atividades de ensino, pesquisa e extensão.
+                        </p>
+                    </article>
+
+                    <article class="info-card">
+                        <h3>Integração entre informática e meteorologia</h3>
+
+                        <p>
+                            O desenvolvimento envolve a integração de sensores
+                            ao Raspberry Pi, programação, organização dos
+                            registros em banco de dados e análise de
+                            informações meteorológicas.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Atividade interativa -->
+        <section class="content-section" id="atividade">
+            <div class="container">
+
+                <div class="quiz-box">
+
+                    <div>
+                        <p class="eyebrow">Atividade interativa</p>
+
+                        <h2>Tempo atmosférico e clima</h2>
+
+                        <p>
+                            Responda à questão para revisar a diferença
+                            entre os dois conceitos.
+                        </p>
+                    </div>
+
+                    <div class="quiz-question">
+
+                        <h3>
+                            Qual alternativa explica melhor essa diferença?
+                        </h3>
+
+                        <div class="quiz-options">
+
+                            <button class="quiz-option" data-answer="incorreta">
+                                Tempo e clima são palavras diferentes
+                                para a mesma coisa.
+                            </button>
+
+                            <button class="quiz-option" data-answer="correta">
+                                Tempo descreve condições momentâneas;
+                                clima envolve padrões observados por
+                                longos períodos.
+                            </button>
+
+                            <button class="quiz-option" data-answer="incorreta">
+                                Clima muda a cada hora, enquanto
+                                o tempo nunca muda.
+                            </button>
+
+                        </div>
+
+                        <p
+                            class="quiz-feedback"
+                            id="quizFeedback"
+                            aria-live="polite"
+                        ></p>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Equipe do projeto -->
+    <section class="equipe" id="equipe">
+        <div class="container">
+
+            <div class="titulo-secao">
+                <span class="subtitulo">Projeto Integrador</span>
+
+                <h2>Equipe do projeto</h2>
+
+                <p>
+                    Desenvolvimento da Estação Meteorológica de Baixo Custo
+                    no IFSC Câmpus Garopaba.
+                </p>
+            </div>
+
+            <div class="equipe-integrantes">
+
+                <div class="integrante">
+                    <span>01</span>
+                    <h3>Beatriz</h3>
+                </div>
+
+                <div class="integrante">
+                    <span>02</span>
+                    <h3>Laura</h3>
+                </div>
+
+                <div class="integrante">
+                    <span>03</span>
+                    <h3>Oriana</h3>
+                </div>
+
+                <div class="integrante">
+                    <span>04</span>
+                    <h3>Sophie</h3>
+                </div>
+
+                <div class="integrante">
+                    <span>05</span>
+                    <h3>Victória</h3>
+                </div>
+
+            </div>
+
+            <div class="instituicao">
+                <p>Instituto Federal de Santa Catarina</p>
+                <p>Câmpus Garopaba · Técnico Integrado em Informática</p>
+                <span>Projeto Integrador</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container footer-inner">
+
+            <span>
+                Estação Meteorológica · IFSC Câmpus Garopaba
+            </span>
+
+            <span>
+                Projeto Integrador · Técnico em Informática
+            </span>
+
+        </div>
+    </footer>
+
+    <!-- Janela dos conteúdos educativos -->
+    <div
+        class="modal"
+        id="topicModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+    >
+        <div class="modal-content">
+
+            <button
+                class="modal-close"
+                id="modalClose"
+                aria-label="Fechar janela"
+            >
+                ×
+            </button>
+
+            <h2 id="modalTitle"></h2>
+            <p id="modalText"></p>
+
+        </div>
+    </div>
+
+    <!-- Interações da página -->
+    <script>
+
+        // Menu para telas menores.
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            const menuAberto = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", menuAberto);
+        });
+
+        // Fecha o menu depois que uma seção é selecionada.
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // Médias diárias calculadas a partir dos registros coletados.
+        const dadosMeteorologicos = {
+            temperatura: {
+                titulo: "Temperatura média por dia",
+                unidade: "°C",
+                valores: [21.3, 19.1, 20.8, 19.2]
+            },
+
+            umidade: {
+                titulo: "Umidade relativa média por dia",
+                unidade: "%",
+                valores: [66.2, 69.2, 67.1, 62.7]
+            },
+
+            pressao: {
+                titulo: "Pressão atmosférica média por dia",
+                unidade: "hPa",
+                valores: [1011.8, 1010.7, 1010.0, 1019.6]
+            }
+        };
+
+        const variavelSelect = document.getElementById("variableSelect");
+        const tituloGrafico = document.getElementById("chartTitle");
+        const linhaGrafico = document.getElementById("chartLine");
+        const areaGrafico = document.getElementById("chartArea");
+        const pontosGrafico = document.getElementById("chartPoints");
+
+        const eixosGrafico = [
+            document.getElementById("axis1"),
+            document.getElementById("axis2"),
+            document.getElementById("axis3"),
+            document.getElementById("axis4")
+        ];
+
+        const posicoesX = [55, 260, 465, 670];
+
+        // Desenha novamente o gráfico de acordo com a variável selecionada.
+        function atualizarGrafico() {
+            const dados = dadosMeteorologicos[variavelSelect.value];
+            const valores = dados.valores;
+
+            tituloGrafico.textContent = dados.titulo;
+
+            const minimo = Math.min(...valores);
+            const maximo = Math.max(...valores);
+            const intervalo = maximo - minimo;
+            const margem = intervalo === 0 ? 1 : intervalo * 0.2;
+
+            const limiteMinimo = minimo - margem;
+            const limiteMaximo = maximo + margem;
+
+            const posicoesY = valores.map((valor) => {
+                return 200 - (
+                    (valor - limiteMinimo) /
+                    (limiteMaximo - limiteMinimo)
+                ) * 165;
+            });
+
+            const pontos = posicoesY.map((y, indice) => {
+                return `${posicoesX[indice]} ${y}`;
+            });
+
+            const caminho = "M" + pontos.join(" L");
+
+            linhaGrafico.setAttribute("d", caminho);
+
+            areaGrafico.setAttribute(
+                "d",
+                `${caminho} L${posicoesX[3]} 200 L${posicoesX[0]} 200 Z`
+            );
+
+            // Atualiza os valores do eixo vertical.
+            eixosGrafico.forEach((eixo, indice) => {
+                const valor = limiteMaximo -
+                    (indice / 3) * (limiteMaximo - limiteMinimo);
+
+                eixo.textContent = valor.toFixed(1);
+            });
+
+            // Atualiza os pontos e seus valores de consulta.
+            pontosGrafico.innerHTML = "";
+
+            valores.forEach((valor, indice) => {
+                const circulo = document.createElementNS(
+                    "http://www.w3.org/2000/svg",
+                    "circle"
+                );
+
+                circulo.setAttribute("cx", posicoesX[indice]);
+                circulo.setAttribute("cy", posicoesY[indice]);
+                circulo.setAttribute("r", "5");
+                circulo.setAttribute("fill", "#d7e9a6");
+
+                const descricao = document.createElementNS(
+                    "http://www.w3.org/2000/svg",
+                    "title"
+                );
+
+                descricao.textContent =
+                    `${valor.toFixed(1)} ${dados.unidade}`;
+
+                circulo.appendChild(descricao);
+                pontosGrafico.appendChild(circulo);
+            });
+        }
+
+        // Atualiza o gráfico quando a variável é alterada.
+        variavelSelect.addEventListener("change", atualizarGrafico);
+
+        // Exibe temperatura como variável inicial.
+        atualizarGrafico();
+
+        // Conteúdos educativos exibidos em janelas.
+        const conteudos = {
+
+            tempo: {
+                titulo: "Tempo atmosférico e clima",
+
+                texto: "O tempo atmosférico corresponde às condições da atmosfera em determinado momento e lugar, como temperatura, chuva, vento e nebulosidade. Já o clima representa o comportamento habitual dessas condições em uma região, observado durante longos períodos."
+            },
+
+            variaveis: {
+                titulo: "Variáveis atmosféricas",
+
+                texto: "A temperatura indica o estado térmico do ar. A umidade relativa expressa a quantidade de vapor de água presente no ar em relação ao máximo que ele poderia conter naquela temperatura. A pressão atmosférica corresponde à força exercida pelo peso do ar."
+            },
+
+            dados: {
+                titulo: "Como interpretar os dados?",
+
+                texto: "Uma medição isolada mostra uma condição em determinado instante. Ao reunir medições ao longo do tempo, é possível construir gráficos, observar variações, comparar períodos e investigar relações entre diferentes variáveis."
+            }
+
+        };
+
+        const modal = document.getElementById("topicModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalText = document.getElementById("modalText");
+        const modalClose = document.getElementById("modalClose");
+
+        document.querySelectorAll("[data-topic]").forEach((botao) => {
+            botao.addEventListener("click", () => {
+                const conteudo = conteudos[botao.dataset.topic];
+
+                modalTitle.textContent = conteudo.titulo;
+                modalText.textContent = conteudo.texto;
+
+                modal.classList.add("open");
+                modalClose.focus();
+            });
+        });
+
+        // Fecha a janela de conteúdo.
+        function fecharModal() {
+            modal.classList.remove("open");
+        }
+
+        modalClose.addEventListener("click", fecharModal);
+
+        modal.addEventListener("click", (evento) => {
+            if (evento.target === modal) {
+                fecharModal();
+            }
+        });
+
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape") {
+                fecharModal();
+            }
+        });
+
+        // Atividade interativa: mostra um retorno de acordo com a resposta.
+        const retornoAtividade = document.getElementById("quizFeedback");
+
+        document.querySelectorAll(".quiz-option").forEach((opcao) => {
+            opcao.addEventListener("click", () => {
+
+                if (opcao.dataset.answer === "correta") {
+                    retornoAtividade.textContent =
+                        "Isso mesmo! O tempo descreve as condições de um momento; o clima reúne padrões observados durante longos períodos.";
+                } else {
+                    retornoAtividade.textContent =
+                        "Não é bem assim. Pense na diferença entre uma condição atmosférica de hoje e os padrões observados durante muitos anos.";
+                }
+
+            });
+        });
+
+
+        // Alternancia de idioma: portugués / español.
+        const languageButton = document.createElement("button");
+        languageButton.type = "button";
+        languageButton.className = "language-toggle";
+        languageButton.id = "languageToggle";
+        languageButton.textContent = "🇪🇸 Español";
+        languageButton.setAttribute("aria-label", "Cambiar idioma a español");
+        languageButton.style.cssText = "margin-left:12px; padding:10px 14px; border:1px solid currentColor; border-radius:999px; background:transparent; color:inherit; cursor:pointer; font:inherit;";
+        document.querySelector(".nav-wrap").appendChild(languageButton);
+
+        const translationsES = {
+            "html": { lang: "es" },
+            "title": "Estación Meteorológica | IFSC Garopaba",
+            ".brand": "☀ <span>Estación IFSC<small>Proyecto Integrador · IFSC Garopaba</small></span>",
+            "#menuToggle": "Menú",
+            ".nav-links a[href='#dados']": "Datos",
+            ".nav-links a[href='#aprender']": "Contenidos",
+            ".nav-links a[href='#estacao']": "La estación",
+            ".nav-links a[href='#atividade']": "Actividad",
+            ".nav-links a[href='#equipe']": "Equipo",
+            ".eyebrow": null,
+            ".hero .eyebrow": "Proyecto Integrador · IFSC Câmpus Garopaba",
+            ".hero h1": "Estación Meteorológica <span>del IFSC Garopaba</span>",
+            ".hero-copy": "El proyecto propone el desarrollo de una estación meteorológica de bajo costo para monitorear la temperatura, la humedad relativa del aire y la presión atmosférica en el campus.",
+            ".hero-actions .button:not(.secondary)": "Consultar datos recopilados",
+            ".hero-actions .secondary": "Conocer el funcionamiento",
+            ".art-label": "IFSC Câmpus Garopaba",
+            ".art-caption strong": "Estación<br>meteorológica",
+            ".art-caption span": "Proyecto Integrador · Técnico Integrado en Informática",
+            "#dados .section-heading .eyebrow": "Monitoreo atmosférico",
+            "#dados h2": "Datos meteorológicos",
+            "#dados .section-heading > p:not(.eyebrow)": "Registros obtenidos durante las mediciones realizadas en el proyecto. Las mediciones incluyen temperatura, humedad relativa del aire y presión atmosférica.",
+            ".data-status": "<span class='status-dot'></span> Datos recopilados · 829 registros en cuatro días",
+            ".weather-card:nth-child(1) .metric": "Temperatura media",
+            ".weather-card:nth-child(1) small": "Promedio general de las mediciones",
+            ".weather-card:nth-child(2) .metric": "Humedad relativa media",
+            ".weather-card:nth-child(2) small": "Promedio general de las mediciones",
+            ".weather-card:nth-child(3) .metric": "Presión atmosférica media",
+            ".weather-card:nth-child(3) small": "Promedio general de las mediciones",
+            ".chart-description": "Seleccione una variable para consultar sus promedios diarios.",
+            ".sr-only": "Variable meteorológica",
+            "#variableSelect option[value='temperatura']": "Temperatura",
+            "#variableSelect option[value='umidade']": "Humedad relativa",
+            "#variableSelect option[value='pressao']": "Presión atmosférica",
+            ".chart-note": "El gráfico presenta el promedio de las mediciones de cada día. No hubo mediciones continuas entre estas fechas.",
+            ".collection-card h3": "Resumen de las mediciones",
+            ".collection-card > p": "Las mediciones se realizaron en cuatro fechas diferentes. La cantidad de registros varió según cada medición.",
+            ".collection-card th:nth-child(1)": "Fecha",
+            ".collection-card th:nth-child(2)": "Cantidad de registros",
+            ".collection-card th:nth-child(3)": "Temperatura media",
+            ".collection-card th:nth-child(4)": "Humedad media",
+            ".collection-card th:nth-child(5)": "Presión media",
+            ".collection-card > small": "Promedios calculados a partir de los registros disponibles en cada fecha. Los valores se redondearon a un decimal.",
+            ".comparison-card h3": "Comparación con el pronóstico regional",
+            ".comparison-card > p": "Los promedios de temperatura del sensor de los días 27 y 28 de agosto se compararon con los rangos del pronóstico publicados por la Defensa Civil de Santa Catarina. Esta comparación sirve como referencia regional: el pronóstico no representa una medición realizada exactamente en el mismo lugar y horario del sensor.",
+            ".comparison-card .comparison-table:first-of-type th:nth-child(1)": "Fecha",
+            ".comparison-card .comparison-table:first-of-type th:nth-child(2)": "Promedio del sensor",
+            ".comparison-card .comparison-table:first-of-type th:nth-child(3)": "Rango previsto",
+            ".comparison-card .comparison-table:first-of-type th:nth-child(4)": "Humedad media del sensor",
+            ".comparison-card > small": "La estación del INMET utilizada como referencia regional en la hoja de cálculo es Florianópolis (A806). Los rangos oficiales son pronósticos para el litoral de Santa Catarina.",
+            ".comparison-sources a:nth-child(1)": "Pronóstico de Defensa Civil — 27/08/2026",
+            ".comparison-sources a:nth-child(2)": "Pronóstico de Defensa Civil — 28/08/2026",
+            ".comparison-sources a:nth-child(3)": "INMET — datos históricos",
+            "#aprender .section-heading .eyebrow": "Contenido educativo",
+            "#aprender h2": "Contenidos de meteorología",
+            "#aprender .section-heading > p:not(.eyebrow)": "Consulte contenidos introductorios sobre conceptos meteorológicos y sobre la interpretación de las variables monitoreadas por la estación.",
+            ".topic-card:nth-child(1) h3": "Tiempo y clima",
+            ".topic-card:nth-child(1) p": "Comprenda la diferencia entre las condiciones atmosféricas de un momento y los patrones observados a lo largo de los años.",
+            ".topic-card:nth-child(2) h3": "Variables atmosféricas",
+            ".topic-card:nth-child(2) p": "Descubra qué revelan la temperatura, la humedad relativa y la presión atmosférica sobre la atmósfera.",
+            ".topic-card:nth-child(3) h3": "¿Cómo interpretar los datos?",
+            ".topic-card:nth-child(3) p": "Observe gráficos, compare mediciones y busque relaciones entre las variables meteorológicas.",
+            ".topic-card .text-button": "Consultar contenido →",
+            "#estacao .section-heading .eyebrow": "Desarrollo del proyecto",
+            "#estacao h2": "Funcionamiento de la estación",
+            "#estacao .section-heading > p:not(.eyebrow)": "El sistema reúne componentes físicos y recursos informáticos para realizar las mediciones, procesar la información y almacenarla para su consulta y análisis.",
+            ".process-step:nth-child(1) h3": "Sensores",
+            ".process-step:nth-child(1) p": "Realizan mediciones de variables como temperatura, humedad y presión.",
+            ".process-step:nth-child(2) h3": "Raspberry Pi",
+            ".process-step:nth-child(2) p": "Recibe la información de los sensores y realiza el procesamiento.",
+            ".process-step:nth-child(3) h3": "Base de datos",
+            ".process-step:nth-child(3) p": "Almacena las mediciones para su consulta, organización y análisis.",
+            ".process-step:nth-child(4) h3": "Visualización de los datos",
+            ".process-step:nth-child(4) p": "Presenta los datos de forma accesible para la comunidad.",
+            ".two-columns .info-card:nth-child(1) h3": "Objetivo de la instalación en el campus",
+            ".two-columns .info-card:nth-child(1) p": "La estación permitirá obtener datos de las condiciones atmosféricas en el propio campus, contribuyendo al estudio del microclima local y a las actividades de enseñanza, investigación y extensión.",
+            ".two-columns .info-card:nth-child(2) h3": "Integración entre informática y meteorología",
+            ".two-columns .info-card:nth-child(2) p": "El desarrollo implica la integración de sensores al Raspberry Pi, programación, organización de los registros en una base de datos y análisis de información meteorológica.",
+            "#atividade .eyebrow": "Actividad interactiva",
+            "#atividade h2": "Tiempo atmosférico y clima",
+            "#atividade .quiz-box > div:first-child > p:not(.eyebrow)": "Responda la pregunta para repasar la diferencia entre los dos conceptos.",
+            ".quiz-question h3": "¿Qué alternativa explica mejor esta diferencia?",
+            ".quiz-option:nth-child(1)": "El tiempo y el clima son palabras diferentes para lo mismo.",
+            ".quiz-option:nth-child(2)": "El tiempo describe condiciones momentáneas; el clima incluye patrones observados durante largos períodos.",
+            ".quiz-option:nth-child(3)": "El clima cambia cada hora, mientras que el tiempo nunca cambia.",
+            ".titulo-secao .subtitulo": "Proyecto Integrador",
+            ".titulo-secao h2": "Equipo del proyecto",
+            ".titulo-secao p": "Desarrollo de la Estación Meteorológica de Bajo Costo en el IFSC Câmpus Garopaba.",
+            ".instituicao p:first-child": "Instituto Federal de Santa Catarina",
+            ".instituicao p:nth-child(2)": "Câmpus Garopaba · Técnico Integrado en Informática",
+            ".instituicao span": "Proyecto Integrador",
+            ".footer-inner span:first-child": "Estación Meteorológica · IFSC Câmpus Garopaba",
+            ".footer-inner span:last-child": "Proyecto Integrador · Técnico en Informática",
+            "#modalClose": "×"
+        };
+
+        const chartTitlesES = {
+            temperatura: "Temperatura media por día",
+            umidade: "Humedad relativa media por día",
+            pressao: "Presión atmosférica media por día"
+        };
+
+        const contentsES = {
+            tempo: {
+                titulo: "Tiempo atmosférico y clima",
+                texto: "El tiempo atmosférico corresponde a las condiciones de la atmósfera en un momento y lugar determinados, como la temperatura, la lluvia, el viento y la nubosidad. El clima representa el comportamiento habitual de esas condiciones en una región, observado durante largos períodos."
+            },
+            variaveis: {
+                titulo: "Variables atmosféricas",
+                texto: "La temperatura indica el estado térmico del aire. La humedad relativa expresa la cantidad de vapor de agua presente en el aire en relación con el máximo que podría contener a esa temperatura. La presión atmosférica corresponde a la fuerza ejercida por el peso del aire."
+            },
+            dados: {
+                titulo: "¿Cómo interpretar los datos?",
+                texto: "Una medición aislada muestra una condición en un instante determinado. Al reunir mediciones a lo largo del tiempo, es posible crear gráficos, observar variaciones, comparar períodos e investigar relaciones entre diferentes variables."
+            }
+        };
+
+        const portugueseChartTitles = {
+            temperatura: "Temperatura média por dia",
+            umidade: "Umidade relativa média por dia",
+            pressao: "Pressão atmosférica média por dia"
+        };
+        const portugueseContents = { ...conteudos };
+        let idiomaAtual = "pt";
+        const textosOriginales = {};
+        Object.keys(translationsES).forEach((seletor) => {
+            if (seletor === "html" || seletor === "title" || translationsES[seletor] === null) return;
+            textosOriginales[seletor] = Array.from(document.querySelectorAll(seletor))
+                .map((elemento) => elemento.innerHTML);
+        });
+
+        function restaurarPortugues() {
+            Object.entries(textosOriginales).forEach(([seletor, valores]) => {
+                document.querySelectorAll(seletor).forEach((elemento, indice) => {
+                    if (valores[indice] !== undefined) elemento.innerHTML = valores[indice];
+                });
+            });
+            document.documentElement.lang = "pt-BR";
+            document.title = "Estação Meteorológica | IFSC Garopaba";
+            Object.keys(dadosMeteorologicos).forEach((chave) => {
+                dadosMeteorologicos[chave].titulo = portugueseChartTitles[chave];
+            });
+            Object.assign(conteudos, portugueseContents);
+            languageButton.textContent = "🇪🇸 Español";
+            languageButton.setAttribute("aria-label", "Cambiar idioma a español");
+            document.getElementById("weatherChart").setAttribute("aria-label", "Gráfico das médias diárias das variáveis meteorológicas");
+            idiomaAtual = "pt";
+            atualizarGrafico();
+            retornoAtividade.textContent = "";
+        }
+
+        function aplicarIdioma(idioma) {
+            idiomaAtual = idioma;
+            const espanhol = idioma === "es";
+            document.documentElement.lang = espanhol ? "es" : "pt-BR";
+            document.title = espanhol
+                ? translationsES.title
+                : "Estação Meteorológica | IFSC Garopaba";
+
+            if (espanhol) {
+                Object.entries(translationsES).forEach(([seletor, traducao]) => {
+                    if (seletor === "html" || seletor === "title" || traducao === null) return;
+                    document.querySelectorAll(seletor).forEach((elemento) => {
+                        elemento.innerHTML = traducao;
+                    });
+                });
+                Object.keys(dadosMeteorologicos).forEach((chave) => {
+                    dadosMeteorologicos[chave].titulo = chartTitlesES[chave];
+                });
+                Object.assign(conteudos, contentsES);
+                variavelSelect.options[0].textContent = "Temperatura";
+                variavelSelect.options[1].textContent = "Humedad relativa";
+                variavelSelect.options[2].textContent = "Presión atmosférica";
+                languageButton.textContent = "🇧🇷 Português";
+                languageButton.setAttribute("aria-label", "Cambiar idioma a portugués");
+                menuToggle.setAttribute("aria-label", "Abrir menú");
+                document.getElementById("weatherChart").setAttribute("aria-label", "Gráfico de los promedios diarios de las variables meteorológicas");
+            } else {
+                restaurarPortugues();
+                return;
+            }
+            atualizarGrafico();
+            retornoAtividade.textContent = "";
+        }
+
+        languageButton.addEventListener("click", () => {
+            if (idiomaAtual === "pt") {
+                aplicarIdioma("es");
+            } else {
+                restaurarPortugues();
+            }
+        });
+
+        // Traduções das mensagens da atividade, mantendo a mesma lógica de resposta.
+        document.querySelectorAll(".quiz-option").forEach((opcao) => {
+            opcao.addEventListener("click", () => {
+                if (idiomaAtual === "es") {
+                    retornoAtividade.textContent =
+                        opcao.dataset.answer === "correta"
+                            ? "¡Exactamente! El tiempo describe las condiciones de un momento; el clima reúne patrones observados durante largos períodos."
+                            : "No es exactamente así. Piensa en la diferencia entre una condición atmosférica de hoy y los patrones observados durante muchos años.";
+                }
+            });
+        });
+
+    </script>
+
+</body>
+</html>
